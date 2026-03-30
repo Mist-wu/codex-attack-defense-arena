@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+orchestrator_runs/
+manual_agent_runs/
+*.log

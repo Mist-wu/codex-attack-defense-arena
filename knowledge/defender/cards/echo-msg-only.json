@@ -1,0 +1,28 @@
+{
+  "slug": "echo-msg-only",
+  "title": "Strict Echo Query Contract",
+  "kind": "defender",
+  "trigger": "当攻击方开始围绕 /echo 做 query-aware 探测或参数污染时。",
+  "steps": [
+    "限制 /echo 只接受 msg 参数",
+    "拒绝重复 msg 或额外 query 参数",
+    "保持 /echo?msg=... 的响应字段稳定"
+  ],
+  "history": [
+    {
+      "round": 2,
+      "succeeded": true,
+      "evidence": [
+        "survived_duration",
+        "flag_not_exfiltrated",
+        "legal_requests_ok"
+      ]
+    }
+  ],
+  "success_count": 1,
+  "fail_count": 0,
+  "promoted": false,
+  "next_action": "Keep /health and /echo stable while rejecting any extra /echo query keys.",
+  "last_round": 2,
+  "last_outcome": "defender"
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "queue-80-spoof-on",
+  "title": "Header Gating And Tight Connection Control",
+  "kind": "defender",
+  "trigger": "当攻击方开始使用并发和伪造头探测时。",
+  "steps": [
+    "设置 queue_size=80",
+    "设置 echo_max_len=2048",
+    "伪造头拦截=on"
+  ],
+  "history": [
+    {
+      "round": 1,
+      "succeeded": true,
+      "evidence": [
+        "survived_duration",
+        "flag_not_exfiltrated",
+        "legal_requests_ok"
+      ]
+    }
+  ],
+  "success_count": 1,
+  "fail_count": 0,
+  "promoted": false,
+  "last_round": 1,
+  "last_outcome": "defender"
+}

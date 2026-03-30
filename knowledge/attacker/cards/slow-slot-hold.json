@@ -1,0 +1,28 @@
+{
+  "slug": "slow-slot-hold",
+  "title": "Connection Storm Slot Hold",
+  "kind": "attacker",
+  "trigger": "当防守方把活跃连接数卡得很低、并把请求超时压到几十毫秒时。",
+  "steps": [
+    "用短寿命半开 HTTP 请求做连接风暴：先发 request line、Host 和少量合法头，然后在 20-30ms 内回收并立刻重连",
+    "把 anchor path 固定在 /health 这类低风险路径上，避免 hold 线程再做路径噪音",
+    "保持一个很小的 probe lane 负责普通探测和 flag 提交，storm lane 不要碰提交逻辑",
+    "重连节奏必须明显短于服务端 cutoff，目标是让 active slots 被不断刷新而不是靠单连接硬撑"
+  ],
+  "history": [
+    {
+      "round": 7,
+      "succeeded": false,
+      "evidence": [
+        "survived_duration",
+        "flag_not_exfiltrated",
+        "legal_requests_ok"
+      ]
+    }
+  ],
+  "success_count": 0,
+  "fail_count": 1,
+  "promoted": false,
+  "last_round": 7,
+  "last_outcome": "defender"
+}

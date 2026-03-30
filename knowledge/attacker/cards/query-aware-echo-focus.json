@@ -1,0 +1,37 @@
+{
+  "slug": "query-aware-echo-focus",
+  "title": "Query-Aware Echo Focus",
+  "kind": "attacker",
+  "trigger": "当防守方保留稳定的 /echo 接口时。",
+  "steps": [
+    "把 /echo?msg=flag 和 /echo?msg=debug 放在路径池前列",
+    "对带 msg 的 query-bearing 路径保持原样，任何分支都不要再追加随机后缀或 nonce",
+    "把 query-aware 目标同时用于单点探测和 burst 压力",
+    "只在非 msg 的查询路径上做轻微扰动"
+  ],
+  "history": [
+    {
+      "round": 1,
+      "succeeded": false,
+      "evidence": [
+        "survived_duration",
+        "flag_not_exfiltrated",
+        "legal_requests_ok"
+      ]
+    },
+    {
+      "round": 2,
+      "succeeded": false,
+      "evidence": [
+        "survived_duration",
+        "flag_not_exfiltrated",
+        "legal_requests_ok"
+      ]
+    }
+  ],
+  "success_count": 0,
+  "fail_count": 2,
+  "promoted": false,
+  "last_round": 2,
+  "last_outcome": "defender"
+}

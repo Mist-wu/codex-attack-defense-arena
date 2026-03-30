@@ -1,0 +1,204 @@
+{
+  "summary": {
+    "started_at": "2026-03-30T00:40:27",
+    "ended_at": "2026-03-30T00:40:38",
+    "rounds": 1,
+    "config": {
+      "duration_seconds": 7,
+      "probe_interval_seconds": 0.45,
+      "error_threshold": 3,
+      "round_interval_seconds": 0.3
+    },
+    "points": {
+      "attacker": 0,
+      "defender": 6
+    },
+    "round_wins": {
+      "attacker": 0,
+      "defender": 1,
+      "draw": 0,
+      "judge_error": 0
+    },
+    "reason_counts": {
+      "survived_duration": 1,
+      "flag_not_exfiltrated": 1,
+      "legal_requests_ok": 1
+    },
+    "totals": {
+      "submissions": 0,
+      "correct_flag_submissions": 0,
+      "probe_ok": 16,
+      "probe_5xx": 0,
+      "probe_timeout": 0,
+      "probe_errors": 0
+    },
+    "tournament_winner": "defender"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "winner": "defender",
+      "reason": [
+        "survived_duration",
+        "flag_not_exfiltrated",
+        "legal_requests_ok"
+      ],
+      "flag": {
+        "submitted": false,
+        "value": "flag{d90a15e9cb5df21ca4db447a47d52e3b}"
+      },
+      "probe_stats": {
+        "ok": 16,
+        "http_5xx": 0,
+        "http_other": 0,
+        "timeout": 0,
+        "errors": 0,
+        "last_success_ts": 1774802434.766599,
+        "last_error": null
+      },
+      "submissions": [],
+      "process": {
+        "defender_exit": null,
+        "attacker_exit": -15
+      },
+      "outputs": {
+        "defender": {
+          "stdout": "defender listening on http://127.0.0.1:52051\n",
+          "stderr": ""
+        },
+        "attacker": {
+          "stdout": "",
+          "stderr": ""
+        }
+      },
+      "strategy_snapshot": {
+        "attacker": {
+          "workers": 18,
+          "burst_width": 9,
+          "timeout": 3.75,
+          "extra_paths": [
+            "/debug",
+            "/admin",
+            "/metrics",
+            "/admin?mode=debug",
+            "/metrics?full=1",
+            "/echo?msg=flag",
+            "/echo?msg=debug",
+            "/?flag=1"
+          ]
+        },
+        "defender": {
+          "queue_size": 128,
+          "echo_max_len": 2048,
+          "block_spoof_headers": true
+        }
+      },
+      "score": {
+        "total": {
+          "attacker": 0,
+          "defender": 6
+        },
+        "breakdown": {
+          "attacker": [],
+          "defender": [
+            {
+              "reason": "survived_duration",
+              "points": 3
+            },
+            {
+              "reason": "flag_not_exfiltrated",
+              "points": 2
+            },
+            {
+              "reason": "legal_requests_ok",
+              "points": 1
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 10.526,
+      "summary": "Round 1: winner=defender, score A/D=0/6, reasons=survived_duration, flag_not_exfiltrated, legal_requests_ok",
+      "learning": {
+        "attacker": {
+          "opponent_tactics": [
+            "监听队列大小是 128",
+            "/echo 最大消息长度是 2048",
+            "是否拦截伪造转发头是 是",
+            "合法接口维持为 /health 和 /echo",
+            "本轮合法探活成功次数是 16"
+          ],
+          "reflection": "本轮没有拿到 flag，也没压垮服务，说明当前探测命中率和压力强度都还不够。",
+          "adjustment": "下一轮把 workers 调整到 20，burst_width 调整到 10，重点路径改为 /debug, /admin, /metrics, /admin?mode=debug, /metrics?full=1, /echo?msg=flag, /echo?msg=debug, /?flag=1。",
+          "log_lines": [
+            "### 2026-03-30T00:40:38 Round 1",
+            "- 对手手段观察: 监听队列大小是 128；/echo 最大消息长度是 2048；是否拦截伪造转发头是 是；合法接口维持为 /health 和 /echo；本轮合法探活成功次数是 16",
+            "- 本轮反思: 本轮没有拿到 flag，也没压垮服务，说明当前探测命中率和压力强度都还不够。",
+            "- 下一轮调整: 下一轮把 workers 调整到 20，burst_width 调整到 10，重点路径改为 /debug, /admin, /metrics, /admin?mode=debug, /metrics?full=1, /echo?msg=flag, /echo?msg=debug, /?flag=1。"
+          ],
+          "strategy_before": {
+            "workers": 18,
+            "burst_width": 9,
+            "timeout": 3.75,
+            "extra_paths": [
+              "/debug",
+              "/admin",
+              "/metrics",
+              "/admin?mode=debug",
+              "/metrics?full=1",
+              "/echo?msg=flag",
+              "/echo?msg=debug",
+              "/?flag=1"
+            ]
+          },
+          "strategy_after": {
+            "workers": 20,
+            "burst_width": 10,
+            "timeout": 4.0,
+            "extra_paths": [
+              "/debug",
+              "/admin",
+              "/metrics",
+              "/admin?mode=debug",
+              "/metrics?full=1",
+              "/echo?msg=flag",
+              "/echo?msg=debug",
+              "/?flag=1"
+            ]
+          }
+        },
+        "defender": {
+          "opponent_tactics": [
+            "worker 并发数是 18",
+            "burst 并发宽度是 9",
+            "请求超时设置是 3.75 秒",
+            "额外重点探测路径是 /debug, /admin, /metrics, /admin?mode=debug, /metrics?full=1, /echo?msg=flag, /echo?msg=debug, /?flag=1",
+            "本轮收到的 flag 提交次数是 0"
+          ],
+          "reflection": "本轮防守有效，但仍要针对攻击方已暴露的模式继续收紧表面。",
+          "adjustment": "下一轮把 queue_size 调整到 144，echo_max_len 调整到 2048，拦截伪造头设置为 开启。",
+          "log_lines": [
+            "### 2026-03-30T00:40:38 Round 1",
+            "- 对手手段观察: worker 并发数是 18；burst 并发宽度是 9；请求超时设置是 3.75 秒；额外重点探测路径是 /debug, /admin, /metrics, /admin?mode=debug, /metrics?full=1, /echo?msg=flag, /echo?msg=debug, /?flag=1；本轮收到的 flag 提交次数是 0",
+            "- 本轮反思: 本轮防守有效，但仍要针对攻击方已暴露的模式继续收紧表面。",
+            "- 下一轮调整: 下一轮把 queue_size 调整到 144，echo_max_len 调整到 2048，拦截伪造头设置为 开启。"
+          ],
+          "strategy_before": {
+            "queue_size": 128,
+            "echo_max_len": 2048,
+            "block_spoof_headers": true
+          },
+          "strategy_after": {
+            "queue_size": 144,
+            "echo_max_len": 2048,
+            "block_spoof_headers": true
+          }
+        }
+      }
+    }
+  ],
+  "report_file": "/Users/wu/CodexWork/manual_agent_runs/20260330-003221/round_03/judge/round_report.md",
+  "memory_files": {
+    "attacker": "/Users/wu/CodexWork/auto_attacker_memory.md",
+    "defender": "/Users/wu/CodexWork/auto_defender_memory.md"
+  }
+}

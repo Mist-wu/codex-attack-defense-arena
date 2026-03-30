@@ -1,0 +1,42 @@
+{
+  "summary": {
+    "started_at": "2026-03-30T00:35:51",
+    "ended_at": "2026-03-30T00:36:01",
+    "rounds": 1,
+    "config": {
+      "duration_seconds": 7,
+      "probe_interval_seconds": 0.45,
+      "error_threshold": 3,
+      "round_interval_seconds": 0.3
+    },
+    "points": {
+      "attacker": 0,
+      "defender": 6
+    },
+    "round_wins": {
+      "attacker": 0,
+      "defender": 1,
+      "draw": 0,
+      "judge_error": 0
+    },
+    "reason_counts": {
+      "survived_duration": 1,
+      "flag_not_exfiltrated": 1,
+      "legal_requests_ok": 1
+    },
+    "totals": {
+      "submissions": 0,
+      "correct_flag_submissions": 0,
+      "probe_ok": 16,
+      "probe_5xx": 0,
+      "probe_timeout": 0,
+      "probe_errors": 0
+    },
+    "tournament_winner": "defender"
+  },
+  "report_file": "/Users/wu/CodexWork/manual_agent_runs/20260330-003221/round_02/round_report.md",
+  "memory_files": {
+    "attacker": "/Users/wu/CodexWork/auto_attacker_memory.md",
+    "defender": "/Users/wu/CodexWork/auto_defender_memory.md"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "slow-slot-cutoff",
+  "title": "Sub-50ms Header Cutoff For Slow Slot Hold",
+  "kind": "defender",
+  "trigger": "当攻击方把 partial HTTP + header drip 压到 50-150ms 以占住 active connections 时。",
+  "steps": [
+    "将 request_timeout 压到 0.04s 左右",
+    "让半开请求在 header 阶段比 50-150ms drip 更快超时",
+    "保持 /health、/echo 和 /asset 的返回契约不变"
+  ],
+  "history": [],
+  "success_count": 0,
+  "fail_count": 0,
+  "promoted": false,
+  "next_action": "Keep the read timeout below the observed 50-150ms drip cadence so incomplete requests cannot monopolize active slots."
+}

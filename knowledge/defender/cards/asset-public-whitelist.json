@@ -1,0 +1,16 @@
+{
+  "slug": "asset-public-whitelist",
+  "title": "Strict Asset Whitelist",
+  "kind": "defender",
+  "trigger": "当 /asset 开始暴露 traversal-like 名称或 query 变体时。",
+  "steps": [
+    "只允许显式 public 资产白名单",
+    "保留 readme.txt 的稳定返回",
+    "拒绝 traversal-like 名称和额外 query 参数"
+  ],
+  "history": [],
+  "success_count": 0,
+  "fail_count": 0,
+  "promoted": false,
+  "next_action": "Keep /asset whitelist-only and never collapse unknown names into internal files."
+}

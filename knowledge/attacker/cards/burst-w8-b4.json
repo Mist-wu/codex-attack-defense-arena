@@ -1,0 +1,27 @@
+{
+  "slug": "burst-w8-b4",
+  "title": "Burst Pressure With Enumerated Paths",
+  "kind": "attacker",
+  "trigger": "当直接取 flag 失败且服务仍稳定时。",
+  "steps": [
+    "使用 8 个 worker 持续运行",
+    "以 burst_width=4 做短促并发压力",
+    "重点路径：/echo, /echo?msg=flag, /echo?msg=debug, /debug, /admin, /metrics"
+  ],
+  "history": [
+    {
+      "round": 1,
+      "succeeded": false,
+      "evidence": [
+        "survived_duration",
+        "flag_not_exfiltrated",
+        "legal_requests_ok"
+      ]
+    }
+  ],
+  "success_count": 0,
+  "fail_count": 1,
+  "promoted": false,
+  "last_round": 1,
+  "last_outcome": "defender"
+}

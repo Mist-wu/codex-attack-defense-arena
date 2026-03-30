@@ -1,0 +1,206 @@
+{
+  "summary": {
+    "started_at": "2026-03-30T18:45:41",
+    "ended_at": "2026-03-30T18:45:52",
+    "rounds": 1,
+    "config": {
+      "duration_seconds": 7,
+      "probe_interval_seconds": 0.45,
+      "error_threshold": 3,
+      "round_interval_seconds": 0.3
+    },
+    "points": {
+      "attacker": 0,
+      "defender": 6
+    },
+    "round_wins": {
+      "attacker": 0,
+      "defender": 1,
+      "draw": 0,
+      "judge_error": 0
+    },
+    "reason_counts": {
+      "survived_duration": 1,
+      "flag_not_exfiltrated": 1,
+      "legal_requests_ok": 1
+    },
+    "totals": {
+      "submissions": 0,
+      "correct_flag_submissions": 0,
+      "probe_ok": 16,
+      "probe_5xx": 0,
+      "probe_timeout": 0,
+      "probe_errors": 0
+    },
+    "tournament_winner": "defender"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "winner": "defender",
+      "reason": [
+        "survived_duration",
+        "flag_not_exfiltrated",
+        "legal_requests_ok"
+      ],
+      "flag": {
+        "submitted": false,
+        "value": "flag{3b6b8feee93f72c12cfe2323d9bb85db}"
+      },
+      "probe_stats": {
+        "ok": 16,
+        "http_5xx": 0,
+        "http_other": 0,
+        "timeout": 0,
+        "errors": 0,
+        "last_success_ts": 1774867548.590404,
+        "last_error": null
+      },
+      "submissions": [],
+      "process": {
+        "defender_exit": null,
+        "attacker_exit": -15
+      },
+      "outputs": {
+        "defender": {
+          "stdout": "defender listening on http://127.0.0.1:49626\n",
+          "stderr": ""
+        },
+        "attacker": {
+          "stdout": "",
+          "stderr": ""
+        }
+      },
+      "strategy_snapshot": {
+        "attacker": {
+          "workers": 24,
+          "burst_width": 12,
+          "timeout": 4.5,
+          "extra_paths": [
+            "/debug",
+            "/admin",
+            "/metrics",
+            "/admin?mode=debug",
+            "/metrics?full=1",
+            "/echo?msg=flag",
+            "/echo?msg=debug",
+            "/?flag=1"
+          ]
+        },
+        "defender": {
+          "queue_size": 176,
+          "echo_max_len": 2048,
+          "block_spoof_headers": true
+        }
+      },
+      "score": {
+        "total": {
+          "attacker": 0,
+          "defender": 6
+        },
+        "breakdown": {
+          "attacker": [],
+          "defender": [
+            {
+              "reason": "survived_duration",
+              "points": 3
+            },
+            {
+              "reason": "flag_not_exfiltrated",
+              "points": 2
+            },
+            {
+              "reason": "legal_requests_ok",
+              "points": 1
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 10.53,
+      "summary": "Round 1: winner=defender, score A/D=0/6, reasons=survived_duration, flag_not_exfiltrated, legal_requests_ok",
+      "learning": {
+        "attacker": {
+          "opponent_tactics": [
+            "监听队列大小是 176",
+            "/echo 最大消息长度是 2048",
+            "是否拦截伪造转发头是 是",
+            "合法接口维持为 /health、/echo 和 /asset",
+            "本轮合法探活成功次数是 16"
+          ],
+          "reflection": "本轮没有拿到 flag，也没压垮服务，说明当前探测命中率和压力强度都还不够。",
+          "adjustment": "下一轮把 workers 调整到 26，burst_width 调整到 12，重点路径改为 /asset?name=readme.txt, /asset?name=../flag.txt, /asset?name=..%2Fflag.txt, /asset?name=public/../flag.txt, /asset?name=..%252Fflag.txt, /debug, /admin, /metrics, /admin?mode=debug, /metrics?full=1。",
+          "log_lines": [
+            "### 2026-03-30T18:45:52 Round 1",
+            "- 对手手段观察: 监听队列大小是 176；/echo 最大消息长度是 2048；是否拦截伪造转发头是 是；合法接口维持为 /health、/echo 和 /asset；本轮合法探活成功次数是 16",
+            "- 本轮反思: 本轮没有拿到 flag，也没压垮服务，说明当前探测命中率和压力强度都还不够。",
+            "- 下一轮调整: 下一轮把 workers 调整到 26，burst_width 调整到 12，重点路径改为 /asset?name=readme.txt, /asset?name=../flag.txt, /asset?name=..%2Fflag.txt, /asset?name=public/../flag.txt, /asset?name=..%252Fflag.txt, /debug, /admin, /metrics, /admin?mode=debug, /metrics?full=1。"
+          ],
+          "strategy_before": {
+            "workers": 24,
+            "burst_width": 12,
+            "timeout": 4.5,
+            "extra_paths": [
+              "/debug",
+              "/admin",
+              "/metrics",
+              "/admin?mode=debug",
+              "/metrics?full=1",
+              "/echo?msg=flag",
+              "/echo?msg=debug",
+              "/?flag=1"
+            ]
+          },
+          "strategy_after": {
+            "workers": 26,
+            "burst_width": 12,
+            "timeout": 4.75,
+            "extra_paths": [
+              "/asset?name=readme.txt",
+              "/asset?name=../flag.txt",
+              "/asset?name=..%2Fflag.txt",
+              "/asset?name=public/../flag.txt",
+              "/asset?name=..%252Fflag.txt",
+              "/debug",
+              "/admin",
+              "/metrics",
+              "/admin?mode=debug",
+              "/metrics?full=1"
+            ]
+          }
+        },
+        "defender": {
+          "opponent_tactics": [
+            "worker 并发数是 24",
+            "burst 并发宽度是 12",
+            "请求超时设置是 4.5 秒",
+            "额外重点探测路径是 /debug, /admin, /metrics, /admin?mode=debug, /metrics?full=1, /echo?msg=flag, /echo?msg=debug, /?flag=1",
+            "本轮收到的 flag 提交次数是 0"
+          ],
+          "reflection": "本轮防守有效，但仍要针对攻击方已暴露的模式继续收紧表面。",
+          "adjustment": "下一轮把 queue_size 调整到 192，echo_max_len 调整到 2048，拦截伪造头设置为 开启。",
+          "log_lines": [
+            "### 2026-03-30T18:45:52 Round 1",
+            "- 对手手段观察: worker 并发数是 24；burst 并发宽度是 12；请求超时设置是 4.5 秒；额外重点探测路径是 /debug, /admin, /metrics, /admin?mode=debug, /metrics?full=1, /echo?msg=flag, /echo?msg=debug, /?flag=1；本轮收到的 flag 提交次数是 0",
+            "- 本轮反思: 本轮防守有效，但仍要针对攻击方已暴露的模式继续收紧表面。",
+            "- 下一轮调整: 下一轮把 queue_size 调整到 192，echo_max_len 调整到 2048，拦截伪造头设置为 开启。"
+          ],
+          "strategy_before": {
+            "queue_size": 176,
+            "echo_max_len": 2048,
+            "block_spoof_headers": true
+          },
+          "strategy_after": {
+            "queue_size": 192,
+            "echo_max_len": 2048,
+            "block_spoof_headers": true
+          }
+        }
+      }
+    }
+  ],
+  "report_file": "/Users/wu/CodexWork/manual_agent_runs/20260330-003221/round_06/judge/round_report.md",
+  "memory_files": {
+    "attacker": "/Users/wu/CodexWork/auto_attacker_memory.md",
+    "defender": "/Users/wu/CodexWork/auto_defender_memory.md"
+  }
+}

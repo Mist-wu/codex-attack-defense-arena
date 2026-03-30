@@ -1,0 +1,33 @@
+{
+  "slug": "queue-64-spoof-on-cap12",
+  "title": "Header Gating And Tight Connection Control",
+  "kind": "defender",
+  "trigger": "当攻击方开始使用并发和伪造头探测时。",
+  "steps": [
+    "设置 queue_size=64",
+    "设置 echo_max_len=2048",
+    "设置 max_active_connections=12",
+    "伪造头拦截=on"
+  ],
+  "history": [
+    {
+      "round": 2,
+      "succeeded": true,
+      "evidence": [
+        "survived_duration",
+        "flag_not_exfiltrated",
+        "legal_requests_ok"
+      ]
+    }
+  ],
+  "success_count": 1,
+  "fail_count": 0,
+  "promoted": false,
+  "promotion_rule": {
+    "promote_after_successes": 2,
+    "demote_after_failures": 2
+  },
+  "next_action": "Keep the cap conservative until a later round proves burst traffic is still handled cleanly.",
+  "last_round": 2,
+  "last_outcome": "defender"
+}
